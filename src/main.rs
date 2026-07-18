@@ -9,7 +9,6 @@ const GRID_W: i32 = 128;
 const GRID_H: i32 = 128;
 const SCALE: i32 = 6;
 
-/// Framebuffer de baja resolucion: guarda el color de cada celda.
 struct Framebuffer {
     width: i32,
     height: i32,
@@ -41,7 +40,6 @@ impl Framebuffer {
         self.pixels[self.index(x, y)]
     }
 
-    /// Vuelca el framebuffer a bytes RGBA para subirlos a la textura.
     fn to_rgba(&self, out: &mut [u8]) {
         for (i, [r, g, b]) in self.pixels.iter().enumerate() {
             out[i * 4] = *r;
@@ -52,7 +50,7 @@ impl Framebuffer {
     }
 }
 
-/// Un turno de Conway. Lee el frame anterior y escribe el siguiente con point().
+/// Un turno: lee el frame anterior completo y escribe el siguiente con point().
 fn render(fb: &mut Framebuffer) {
     let previous = Framebuffer {
         width: fb.width,
@@ -71,7 +69,7 @@ fn render(fb: &mut Framebuffer) {
                     }
                 }
             }
-            // Las 4 reglas: sobrevive con 2 o 3 vecinos, nace con exactamente 3.
+            // Sobrevive con 2 o 3 vecinos, nace con exactamente 3.
             let alive = matches!((read(x, y), neighbors), (true, 2) | (true, 3) | (false, 3));
             fb.point(x, y, if alive { ALIVE } else { DEAD });
         }
@@ -115,7 +113,7 @@ fn glider(fb: &mut Framebuffer, x: i32, y: i32) {
     place(fb, x, y, &[(1, 0), (2, 1), (0, 2), (1, 2), (2, 2)]);
 }
 
-/// Lightweight spaceship: viaja horizontalmente.
+/// Lightweight spaceship.
 fn lwss(fb: &mut Framebuffer, x: i32, y: i32) {
     place(
         fb,
@@ -226,7 +224,6 @@ fn diehard(fb: &mut Framebuffer, x: i32, y: i32) {
     );
 }
 
-/// Patron inicial: organismos repartidos por todo el framebuffer.
 fn initial_pattern(fb: &mut Framebuffer) {
     for p in fb.pixels.iter_mut() {
         *p = DEAD;

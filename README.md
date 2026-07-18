@@ -4,7 +4,7 @@ Game of Life renderizado en tiempo real sobre un framebuffer de 128x128,
 escalado 6x a una ventana de 768x768. Solo se usan `point()` y `get_color()`
 para leer y escribir celdas.
 
-![demo](demo.gif)
+![demo](public/demo.gif)
 
 ## Correr
 
